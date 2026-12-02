@@ -299,7 +299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
-  jumpForce: 8
+  jumpForce: 4
   airControlForce: 10
   airControlMax: 1.5
   grounded: 0

@@ -38,13 +38,16 @@ public class PlayerController : MonoBehaviour
                     ForceMode2D.Impulse
                 );
             }
+            
             else
             {
                 rigidBody.linearVelocity = new Vector2(
                     speed * h,
                     rigidBody.linearVelocityY
                 );
+                
             }
+            
         }
     }
 
