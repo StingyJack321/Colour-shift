@@ -11,6 +11,10 @@ public class PlayerController : MonoBehaviour
     public float airControlForce = 10.0f;
     public float airControlMax = 1.5f;
     public bool grounded;
+    public bool R;
+    public bool B;
+    public bool G;
+    
 
     // Use this for initialization
     void Start()
