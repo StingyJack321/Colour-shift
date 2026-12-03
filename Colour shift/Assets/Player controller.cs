@@ -75,12 +75,12 @@ public class PlayerController : MonoBehaviour
             R = false;
         }
 
-        while(R == true)
+        if(R == true)
         {
      
-            if (gameObject.layer == 6)
+            if (collision.gameObject.layer == 6)
                 {   
-                    GetComponent<BoxCollider>().enabled = false;
+                    GetComponent<BoxCollider2D>().enabled = false;
                 }
     
 
