@@ -25,6 +25,49 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+
+        //when R is pressed it sets R to true and the others too false
+        if (Input.GetKeyUp(KeyCode.R))
+        {
+            R = true;
+            B = false;
+            G = false;
+        }
+        //when B is pressed it sets b to true and the others too false
+         if (Input.GetKeyUp(KeyCode.B))
+        {
+            B = true;
+            R = false;
+            G = false;
+        }
+        //when G is pressed it sets G to true and the others too false
+         if (Input.GetKeyUp(KeyCode.G))
+        {
+            G = true;
+            B = false;
+            R = false;
+        }
+
+
+        if (R)
+        {
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 6, true);
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 7, false);
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 8, false);
+        }
+        else if (B)
+        {
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 6, false);
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 7, false);
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 8, true);
+        }
+        else if (G)
+        {
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 6, false);
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 7, true);
+            Physics2D.IgnoreLayerCollision(gameObject.layer, 8, false);
+        }
     }
 
     void FixedUpdate()
@@ -53,39 +96,8 @@ public class PlayerController : MonoBehaviour
             }
             
         }
-        //when R is pressed it sets R to true and the others too false
-        if (Input.GetKeyUp(KeyCode.R))
-        {
-            R = true;
-            B = false;
-            G = false;
-        }
-        //when B is pressed it sets b to true and the others too false
-         if (Input.GetKeyUp(KeyCode.B))
-        {
-            B = true;
-            R = false;
-            G = false;
-        }
-        //when G is pressed it sets G to true and the others too false
-         if (Input.GetKeyUp(KeyCode.G))
-        {
-            G = true;
-            B = false;
-            R = false;
-        }
 
-        if(R == true)
-        {
-     
-            if (collision.gameObject.layer == 6)
-                {   
-                    GetComponent<BoxCollider2D>().enabled = false;
-                }
     
-
-        }
-
 
 
 
