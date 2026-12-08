@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     Rigidbody2D rigidBody;
+    SpriteRenderer spriteRenderer;
 
     public float speed = 5.0f;
     public float jumpForce = 4.0f;
@@ -14,12 +15,13 @@ public class PlayerController : MonoBehaviour
     public bool R;
     public bool B;
     public bool G;
-
+    private int groundContacts;
 
     // Use this for initialization
     void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -55,18 +57,21 @@ public class PlayerController : MonoBehaviour
             Physics2D.IgnoreLayerCollision(gameObject.layer, 6, true);
             Physics2D.IgnoreLayerCollision(gameObject.layer, 7, false);
             Physics2D.IgnoreLayerCollision(gameObject.layer, 8, false);
+            spriteRenderer.color = Color.red;
         }
         else if (B)
         {
             Physics2D.IgnoreLayerCollision(gameObject.layer, 6, false);
             Physics2D.IgnoreLayerCollision(gameObject.layer, 7, false);
             Physics2D.IgnoreLayerCollision(gameObject.layer, 8, true);
+            spriteRenderer.color = Color.blue;
         }
         else if (G)
         {
             Physics2D.IgnoreLayerCollision(gameObject.layer, 6, false);
             Physics2D.IgnoreLayerCollision(gameObject.layer, 7, true);
             Physics2D.IgnoreLayerCollision(gameObject.layer, 8, false);
+            spriteRenderer.color = Color.green;
         }
     }
 
@@ -106,19 +111,22 @@ public class PlayerController : MonoBehaviour
 
         
     
-    private void OnCollisionEnter2D(Collision2D collision)
-        {
-            if (collision.gameObject.layer == 3)
-            {
-                grounded = true;
-            }
-        }
+        private bool IsGroundLayer(int layer)
+    {
+        return layer == 3 || layer == 6 || layer == 7 || layer == 8;
+    }
 
-        private void OnCollisionExit2D(Collision2D collision)
-        {
-            if (collision.gameObject.layer == 3)
-            {
-                grounded = false;
-            }
-        }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (IsGroundLayer(collision.gameObject.layer))
+            groundContacts++;
+        grounded = groundContacts > 0;
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (IsGroundLayer(collision.gameObject.layer))
+            groundContacts = Mathf.Max(0, groundContacts - 1);
+        grounded = groundContacts > 0;
+    }
 }
