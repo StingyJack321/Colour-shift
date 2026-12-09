@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class PlayerController : MonoBehaviour
     public bool B;
     public bool G;
     private int groundContacts;
+    public bool NearDoor1;
 
     // Use this for initialization
     void Start()
@@ -28,7 +30,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // this will be my interact key
-        if (Input.GetKeyUp(KeyCode.E))
+        if (NearDoor1 && Input.GetKeyUp(KeyCode.E))
+        {
+            SceneManager.LoadScene("Tutorial");
+        }
 
         //when R is pressed it sets R to true and the others too false
         if (Input.GetKeyUp(KeyCode.R))
@@ -117,17 +122,39 @@ public class PlayerController : MonoBehaviour
         return layer == 3 || layer == 6 || layer == 7 || layer == 8;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter2D(Collision2D collision )
     {
         if (IsGroundLayer(collision.gameObject.layer))
             groundContacts++;
         grounded = groundContacts > 0;
+        
+        
     }
-
+    
     private void OnCollisionExit2D(Collision2D collision)
     {
         if (IsGroundLayer(collision.gameObject.layer))
             groundContacts = Mathf.Max(0, groundContacts - 1);
         grounded = groundContacts > 0;
+        
+    }
+    public void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Door1"))
+            NearDoor1 = true;
+        if (other.CompareTag("Door2"))
+            NearDoor1 = true;
+        if (other.CompareTag("Door3"))
+            NearDoor1 = true;
+        
+    }
+    public void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Door1"))
+            NearDoor1 = false;
+        if (other.CompareTag("Door2"))
+            NearDoor1 = false;
+        if (other.CompareTag("Door3"))
+            NearDoor1 = false;
     }
 }

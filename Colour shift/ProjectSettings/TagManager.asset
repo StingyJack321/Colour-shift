@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Door1
+  - Door2
+  - Door3
   layers:
   - Default
   - TransparentFX
@@ -14,12 +17,12 @@ TagManager:
   - Red
   - Green
   - Blue
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Door1
+  - Door2
+  - Door3
+  - Door4
+  - Door5
+  - Door6
   - 
   - 
   - 
