@@ -27,7 +27,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        // this will be my interact key
+        if (Input.GetKeyUp(KeyCode.E))
 
         //when R is pressed it sets R to true and the others too false
         if (Input.GetKeyUp(KeyCode.R))
