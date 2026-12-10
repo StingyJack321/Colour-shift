@@ -174,6 +174,10 @@ public class PlayerController : MonoBehaviour
             {
                 SceneManager.LoadScene("Map1");
             }
+        if (other.gameObject.CompareTag("Trap3"))
+            {
+                SceneManager.LoadScene("Map2");
+            }
         
     }
     public void OnTriggerExit2D(Collider2D other)

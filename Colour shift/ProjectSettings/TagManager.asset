@@ -10,6 +10,7 @@ TagManager:
   - Trap
   - Door4
   - Trap2
+  - Trap3
   layers:
   - Default
   - TransparentFX
