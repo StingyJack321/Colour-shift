@@ -7,6 +7,8 @@ TagManager:
   - Door1
   - Door2
   - Door3
+  - Trap
+  - Door4
   layers:
   - Default
   - TransparentFX

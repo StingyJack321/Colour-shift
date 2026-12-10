@@ -18,6 +18,9 @@ public class PlayerController : MonoBehaviour
     public bool G;
     private int groundContacts;
     public bool NearDoor1;
+    public bool NearDoor2;
+    public bool NearDoor3;
+    public bool NearDoor4;
 
     // Use this for initialization
     void Start()
@@ -31,6 +34,10 @@ public class PlayerController : MonoBehaviour
     {
         // this will be my interact key
         if (NearDoor1 && Input.GetKeyUp(KeyCode.E))
+        {
+            SceneManager.LoadScene("Tutorial");
+        }
+         if (NearDoor4 && Input.GetKeyUp(KeyCode.E))
         {
             SceneManager.LoadScene("Tutorial");
         }
@@ -129,13 +136,16 @@ public class PlayerController : MonoBehaviour
         grounded = groundContacts > 0;
         
         
+        
+        
     }
     
     private void OnCollisionExit2D(Collision2D collision)
     {
         if (IsGroundLayer(collision.gameObject.layer))
             groundContacts = Mathf.Max(0, groundContacts - 1);
-        grounded = groundContacts > 0;
+            grounded = groundContacts > 0;
+        
         
     }
     public void OnTriggerEnter2D(Collider2D other)
@@ -143,9 +153,15 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Door1"))
             NearDoor1 = true;
         if (other.CompareTag("Door2"))
-            NearDoor1 = true;
+            NearDoor2 = true;
         if (other.CompareTag("Door3"))
-            NearDoor1 = true;
+            NearDoor3 = true;
+        if (other.CompareTag("Door4"))
+            NearDoor4 = true;
+        if (other.gameObject.CompareTag("Trap"))
+            {
+                SceneManager.LoadScene("Tutorial");
+            }
         
     }
     public void OnTriggerExit2D(Collider2D other)
@@ -155,6 +171,8 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Door2"))
             NearDoor1 = false;
         if (other.CompareTag("Door3"))
+            NearDoor1 = false;
+        if (other.CompareTag("Door4"))
             NearDoor1 = false;
     }
 }
