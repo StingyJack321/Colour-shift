@@ -37,9 +37,17 @@ public class PlayerController : MonoBehaviour
         {
             SceneManager.LoadScene("Tutorial");
         }
+        if (NearDoor2 && Input.GetKeyUp(KeyCode.E))
+        {
+            SceneManager.LoadScene("Map1");
+        }
+        if (NearDoor3 && Input.GetKeyUp(KeyCode.E))
+        {
+            SceneManager.LoadScene("Map2");
+        }
          if (NearDoor4 && Input.GetKeyUp(KeyCode.E))
         {
-            SceneManager.LoadScene("Tutorial");
+            SceneManager.LoadScene("Door way");
         }
 
         //when R is pressed it sets R to true and the others too false
@@ -169,10 +177,10 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Door1"))
             NearDoor1 = false;
         if (other.CompareTag("Door2"))
-            NearDoor1 = false;
+            NearDoor2 = false;
         if (other.CompareTag("Door3"))
-            NearDoor1 = false;
+            NearDoor3 = false;
         if (other.CompareTag("Door4"))
-            NearDoor1 = false;
+            NearDoor4 = false;
     }
 }
